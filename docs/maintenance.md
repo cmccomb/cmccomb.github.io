@@ -38,9 +38,9 @@ published accidentally.
 
 | Workflow | Trigger and responsibility |
 | --- | --- |
-| [CI](../.github/workflows/ci.yml) | Pull requests, pushes to `master`, or manual dispatch; read-only build/test/audit jobs |
-| [Deploy site](../.github/workflows/deploy.yml) | Successful CI for a `master` push in this repository; builds and deploys the exact tested SHA, then publishes a new version's release |
-| [Refresh publication graph](../.github/workflows/refresh-publication-graph.yml) | Quarterly or manual on `master`; read-only build, then a narrowly permissioned proposal job |
+| [CI](../.github/workflows/ci.yml) | Pull requests, pushes to `main`, or manual dispatch; read-only build/test/audit jobs |
+| [Deploy site](../.github/workflows/deploy.yml) | Successful CI for a `main` push in this repository; builds and deploys the exact tested SHA, then publishes a new version's release |
+| [Refresh publication graph](../.github/workflows/refresh-publication-graph.yml) | Quarterly or manual on `main`; read-only build, then a narrowly permissioned proposal job |
 | [Dependabot](../.github/dependabot.yml) | Monthly Ruby, Python, npm, and GitHub Actions update proposals |
 
 The refresh proposal job updates its controlled automation branch, opens or
@@ -52,9 +52,9 @@ path as a normal code change.
 
 ## Release and verify
 
-1. Open a PR against `master` and wait for `site`, `publication-data`, and
+1. Open a PR against `main` and wait for `site`, `publication-data`, and
    `Browser accessibility` to pass. Review the exact revision to be merged.
-2. Merge the PR. The resulting `master` commit runs CI again.
+2. Merge the PR. The resulting `main` commit runs CI again.
 3. Wait for `Deploy site`, including its release job, to succeed for that same commit. A manual CI run or a
    successful PR run alone does not trigger deployment.
 4. Verify the affected content at <https://cmccomb.com/>. For browser changes,
@@ -100,7 +100,7 @@ The quarterly graph workflow prepares the patch bump and changelog entry in
 its data PR. CI rejects a publication JSON change without a newer site version
 or with an update date older than the graph build. Curate the proposed notes and
 topic labels before merging. The footer date changes only after that PR reaches
-the deployed `master` revision.
+the deployed `main` revision.
 
 After Pages deploys successfully, its release job checks out the same tested
 commit and runs [`release_site.py`](../_scripts/release_site.py). A version

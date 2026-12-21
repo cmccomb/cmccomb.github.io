@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -116,7 +116,7 @@ jobs:
             echo "Automated quarterly publication graph refresh."
             echo
             echo "- Validated source run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-            echo "- Base branch: \`master\`"
+            echo "- Base branch: \`main\`"
             echo "- Automation branch: \`${AUTOMATION_BRANCH}\`"
             echo "- Prepared site release: v$(python -c 'import json; print(json.load(open("_data/release.json"))["version"])')"
             echo
@@ -127,7 +127,7 @@ jobs:
           pr_number="$(
             gh pr list \
               --repo "$GITHUB_REPOSITORY" \
-              --base master \
+              --base main \
               --head "$AUTOMATION_BRANCH" \
               --state open \
               --json number \
@@ -143,7 +143,7 @@ jobs:
           else
             gh pr create \
               --repo "$GITHUB_REPOSITORY" \
-              --base master \
+              --base main \
               --head "$AUTOMATION_BRANCH" \
               --title "Refresh publication graph" \
               --body-file "$pr_body"

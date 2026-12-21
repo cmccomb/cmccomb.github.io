@@ -15,7 +15,7 @@ Jekyll and browser tests use the committed snapshot; they do not scrape Scholar.
 The upstream refresh runs on the first day of January, April, July, and October.
 This repo's [refresh workflow](../.github/workflows/refresh-publication-graph.yml)
 runs at 03:23 America/New_York on the following day and can also be dispatched
-manually on `master`. It proposes the generated JSON through
+manually on `main`. It proposes the generated JSON through
 `automation/publication-graph-refresh`; it does not deploy directly.
 
 Correct bibliographic source errors upstream so later refreshes retain the fix.
