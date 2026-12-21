@@ -53,7 +53,7 @@ See [Development](docs/development.md) for setup, checks, and troubleshooting.
 ## Delivery and licensing
 
 Pull requests run the site build, publication-data checks, and browser tests.
-A successful CI run for a push to `master` triggers deployment of that exact
+A successful CI run for a push to `main` triggers deployment of that exact
 commit. Publication refreshes propose changes through pull requests.
 After deployment, a new site version receives a GitHub Release with its changelog
 notes and a map-download ZIP; an existing version's release stays unchanged.

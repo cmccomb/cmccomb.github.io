@@ -5,7 +5,7 @@ Start with the [README](README.md) to find the source for your change and the
 
 ## Change workflow
 
-1. Create a focused branch from the current `master`.
+1. Create a focused branch from the current `main`.
 2. Edit the source files. `_site/`, test reports, and local dependency folders
    are generated output and stay out of commits.
 3. Run the checks relevant to the change using the table in
