@@ -224,6 +224,9 @@ test.describe("homepage", () => {
     await expect(close).toBeVisible();
     await expect(close).toHaveAttribute("aria-label", "Back to profile");
     await expect(page.locator("#graph-command-bar")).toBeVisible();
+    // The map legends change the toolbar geometry when the publications load.
+    await expect(page.locator("#publication-search")).toBeFocused();
+    await expect(page.locator(".publication-link")).toHaveCount(snapshot.records.length);
     const commandBarBounds = await page.locator("#graph-command-bar").boundingBox();
     const closeBounds = await close.boundingBox();
     const closeInsets = {
@@ -245,8 +248,6 @@ test.describe("homepage", () => {
         - closeInsets.left,
       ),
     ).toBeLessThan(2);
-    await expect(page.locator("#publication-search")).toBeFocused();
-    await expect(page.locator(".publication-link")).toHaveCount(snapshot.records.length);
     await expect(page.locator("#publication-search-help")).toHaveCount(0);
     await expect(page.locator(".colorbar-legend svg")).toBeVisible();
     await expect(page.locator(".size-legend svg")).toBeVisible();
