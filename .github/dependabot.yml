@@ -14,6 +14,10 @@ updates:
       timezone: America/New_York
       time: "06:23"
     open-pull-requests-limit: 5
+    groups:
+      publication-tooling:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -21,6 +25,10 @@ updates:
       timezone: America/New_York
       time: "06:26"
     open-pull-requests-limit: 5
+    groups:
+      site-tooling:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -28,3 +36,7 @@ updates:
       timezone: America/New_York
       time: "06:29"
     open-pull-requests-limit: 5
+    groups:
+      workflow-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
