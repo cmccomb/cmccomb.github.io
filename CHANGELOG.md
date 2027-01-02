@@ -3,6 +3,13 @@
 Site releases use `MAJOR.MINOR.PATCH` versions, beginning with `0.1.0`.
 Earlier tags and releases remain available in GitHub history.
 
+## [0.4.2] - 2027-01-02
+
+### Data
+
+- Refresh map neighborhoods, topic labels, and bibliographic metadata for 267
+  publications from dataset commit `b45244609759`.
+
 ## [0.4.1] - 2026-11-27
 
 ### Improved

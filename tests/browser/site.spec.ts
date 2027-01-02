@@ -440,18 +440,21 @@ test.describe("homepage", () => {
   });
 
   test("a small neighborhood keeps searchable papers without a map label", async ({ page }) => {
-    const visibleTopicCount = snapshot.clusters.filter(cluster =>
-      snapshot.records.filter(record => record.cluster_id === cluster.id).length >= 3).length;
-    const smallCluster = snapshot.clusters.find(cluster =>
-      snapshot.records.filter(record => record.cluster_id === cluster.id).length < 3);
-    expect(smallCluster).toBeDefined();
-    const paperIndex = snapshot.records.findIndex(record => record.cluster_id === smallCluster!.id);
-    const paper = snapshot.records[paperIndex];
+    const smallCluster = { id: 0, label: "Small test neighborhood", centroid: [-1, 0] };
+    const largeCluster = { id: 1, label: "Large test neighborhood", centroid: [1, 0] };
+    const records = snapshot.records.slice(0, 5).map((record, index) => ({
+      ...record,
+      cluster_id: index < 2 ? smallCluster.id : largeCluster.id,
+    }));
+    const [paper] = records;
+    await page.route("**/assets/json/pubs.json**", route => route.fulfill({ json: {
+      ...snapshot, clusters: [smallCluster, largeCluster], records,
+    } }));
+
     await page.goto("/?view=map");
-    await expect(page.locator(".cluster-label")).toHaveCount(visibleTopicCount);
-    expect(await page.locator(".cluster-label-text").allTextContents()).not.toContain(smallCluster!.label);
-    const node = page.locator(".publication-link").nth(paperIndex);
-    expect(await node.getAttribute("aria-label")).toContain(`map neighborhood ${smallCluster!.label}`);
+    await expect(page.locator(".cluster-label-text")).toHaveText([largeCluster.label]);
+    const node = page.locator(".publication-link").first();
+    await expect(node).toHaveAttribute("aria-label", new RegExp(`map neighborhood ${smallCluster.label}`));
     await page.locator("#publication-search").fill(paper.bib_dict.title);
     await expect(node).not.toHaveClass(/search-hidden/);
     await node.click();
