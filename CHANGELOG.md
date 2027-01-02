@@ -7,7 +7,8 @@ Earlier tags and releases remain available in GitHub history.
 
 ### Data
 
-- Refresh the publication graph with 267 publications from dataset commit `b45244609759`.
+- Refresh map neighborhoods, topic labels, and bibliographic metadata for 267
+  publications from dataset commit `b45244609759`.
 
 ## [0.4.1] - 2026-11-27
 
